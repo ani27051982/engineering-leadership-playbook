@@ -1,0 +1,117 @@
+# Docs CI: lint, checker tests with a coverage badge, link check and the MkDocs site.
+# Author: Animesh Kumar Dubey
+name: Docs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  PYTHON_VERSION: "3.13"
+  NODE_VERSION: "22"
+  NO_MKDOCS_2_WARNING: "1"
+
+jobs:
+  lint:
+    name: Lint (markdownlint, cspell, Mermaid, templates)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Install npm tools (puppeteer downloads Chrome for mmdc)
+        run: npm ci
+      - name: Install Python tools
+        run: python -m pip install -r requirements-dev.txt
+      - name: markdownlint
+        run: npx markdownlint-cli2
+      - name: cspell
+        run: npx cspell --no-progress "**/*.md" "tools/**"
+      - name: Render every Mermaid diagram
+        run: node tools/render_mermaid.mjs
+      - name: Check templates, examples, bylines and indexes
+        run: python tools/check_templates.py
+
+  tests:
+    name: Checker tests and coverage badge
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Install Python tools
+        run: python -m pip install -r requirements-dev.txt
+      - name: pytest with a 90% line coverage gate
+        run: python -m pytest --cov=tools --cov-report=xml --cov-report=term-missing --cov-fail-under=90
+      - name: Coverage badge
+        run: python3 .github/scripts/coverage_badge.py --report coverage.xml --name docs --label "checker coverage" --fail-under 90 --out .coverage-badges
+      - name: Publish the badge to the badges branch
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: bash .github/scripts/publish_coverage_badges.sh
+
+  links:
+    name: Links (lychee)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Internal links (offline)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --config lychee.toml --offline "*.md" "design-docs/**/*.md" "incidents/**/*.md" "hiring/**/*.md" "tech-debt/**/*.md"
+          fail: true
+          jobSummary: true
+      - name: External links (with retries; 429 accepted)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --config lychee.toml --scheme https --scheme http "*.md" "design-docs/**/*.md" "incidents/**/*.md" "hiring/**/*.md" "tech-debt/**/*.md"
+          fail: true
+          jobSummary: true
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+  site:
+    name: MkDocs site (strict)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Install Python tools
+        run: python -m pip install -r requirements-dev.txt
+      - name: mkdocs build --strict
+        run: python -m mkdocs build --strict
+      - name: Upload the site
+        uses: actions/upload-artifact@v4
+        with:
+          name: playbook-site
+          path: site/
+          retention-days: 14
+          if-no-files-found: error

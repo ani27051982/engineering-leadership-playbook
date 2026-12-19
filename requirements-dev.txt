@@ -1,0 +1,7 @@
+# Python tools for the docs checks: the template checker, its tests, and the site.
+# Author: Animesh Kumar Dubey
+pytest==9.2.0
+pytest-cov==7.1.0
+PyYAML==6.0.5
+mkdocs==1.6.1
+mkdocs-material==9.8.3

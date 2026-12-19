@@ -1,0 +1,16 @@
+# Files the docs tooling creates locally or in CI.
+# Author: Animesh Kumar Dubey
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+.coverage
+coverage.xml
+htmlcov/
+.coverage-badges/
+node_modules/
+site/
+.lycheecache
+.idea/
+.vscode/
+.DS_Store

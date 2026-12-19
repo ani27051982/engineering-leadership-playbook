@@ -1,0 +1,18 @@
+# lychee link checker settings, shared by the offline and online passes in CI.
+# Author: Animesh Kumar Dubey
+no_progress = true
+max_retries = 4
+retry_wait_time = 5
+timeout = 30
+max_concurrency = 8
+# 429 means "slow down", not "broken"; it must not fail the build.
+accept = ["200..=299", "429"]
+# Inputs are passed explicitly (see the Makefile and docs.yml), so node_modules,
+# the docs/ symlinks and the test fixtures are never scanned.
+exclude = [
+  # This repository is private: its pages, workflow badges and badge branch
+  # return 404 to anonymous requests.
+  '^https://github\.com/ani27051982/engineering-leadership-playbook',
+  '^https://raw\.githubusercontent\.com/ani27051982/',
+  '^https://img\.shields\.io/endpoint',
+]

@@ -1,0 +1,12 @@
+# Test and coverage settings for the docs checker.
+# Author: Animesh Kumar Dubey
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.coverage.run]
+source = ["tools"]
+branch = false
+
+[tool.coverage.report]
+show_missing = true

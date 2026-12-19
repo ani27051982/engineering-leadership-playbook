@@ -1,0 +1,17 @@
+// markdownlint-cli2 settings for the playbook.
+// Author: Animesh Kumar Dubey
+{
+  "config": {
+    "default": true,
+    // Prose and tables run long; reviewers read rendered Markdown.
+    "MD013": false,
+    // The same sub-heading (for example "Option A") may appear in different sections.
+    "MD024": { "siblings_only": true },
+    // Header comments carry the author line; HTML elsewhere is not allowed.
+    "MD033": { "allowed_elements": ["br"] },
+    // Tables use the compact "|---|" style.
+    "MD060": false
+  },
+  "globs": ["**/*.md"],
+  "ignores": ["node_modules/**", "docs/**", "site/**", ".venv/**", "tests/fixtures/**"]
+}

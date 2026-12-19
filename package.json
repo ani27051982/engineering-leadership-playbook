@@ -1,0 +1,21 @@
+{
+  "name": "engineering-leadership-playbook",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Docs tooling for the engineering leadership playbook. Author: Animesh Kumar Dubey",
+  "author": "Animesh Kumar Dubey",
+  "license": "UNLICENSED",
+  "scripts": {
+    "lint:md": "markdownlint-cli2",
+    "lint:spell": "cspell --no-progress --show-suggestions \"**/*.md\"",
+    "lint:mermaid": "node tools/render_mermaid.mjs"
+  },
+  "devDependencies": {
+    "@mermaid-js/mermaid-cli": "12.2.0",
+    "cspell": "10.7.0",
+    "markdownlint-cli2": "0.25.0"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}

@@ -1,0 +1,21 @@
+// cspell settings: British and US English plus the project word list.
+// Author: Animesh Kumar Dubey
+{
+  "version": "0.2",
+  "language": "en-GB,en",
+  "dictionaries": ["project-words"],
+  "dictionaryDefinitions": [
+    { "name": "project-words", "path": "./project-words.txt", "addWords": true }
+  ],
+  "ignorePaths": [
+    "node_modules/**",
+    "site/**",
+    "docs/**",
+    ".venv/**",
+    "package-lock.json",
+    "coverage.xml",
+    ".coverage-badges/**",
+    "tests/fixtures/**"
+  ],
+  "ignoreRegExpList": ["/https?:\\/\\/\\S+/g"]
+}

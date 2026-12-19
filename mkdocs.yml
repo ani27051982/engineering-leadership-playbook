@@ -1,0 +1,125 @@
+# MkDocs site for the engineering leadership playbook (Material theme).
+# Author: Animesh Kumar Dubey
+# docs/ holds symlinks to the sections at the repository root, so the Markdown
+# lives where readers browse it on GitHub and the site is built from the same files.
+site_name: Engineering leadership playbook
+site_description: Design docs, incidents, hiring and tech debt, with templates and worked examples
+site_author: Animesh Kumar Dubey
+repo_url: https://github.com/ani27051982/engineering-leadership-playbook
+edit_uri: ""
+docs_dir: docs
+strict: true
+
+theme:
+  name: material
+  features:
+    - navigation.indexes
+    - navigation.sections
+    - navigation.top
+    - search.highlight
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+nav:
+  - Home: index.md
+  - Design docs:
+      - design-docs/README.md
+      - design-docs/01-when-to-write-a-design-doc.md
+      - design-docs/02-the-design-doc-template.md
+      - design-docs/03-adrs-and-the-adr-log.md
+      - design-docs/04-the-rfc-process.md
+      - design-docs/05-design-review-checklist.md
+      - design-docs/06-worked-examples.md
+      - Templates:
+          - design-docs/templates/design-doc.md
+          - design-docs/templates/adr.md
+          - design-docs/templates/adr-log.md
+          - design-docs/templates/design-review-checklist.md
+      - Examples:
+          - design-docs/examples/ledger-event-sourcing.md
+          - design-docs/examples/llm-gateway.md
+          - design-docs/examples/llm-gateway-review.md
+          - design-docs/examples/adr-0007-journal-source-of-truth.md
+          - design-docs/examples/adr-log-ledger-core.md
+  - Incidents:
+      - incidents/README.md
+      - incidents/01-severity-levels-and-roles.md
+      - incidents/02-on-call-and-runbooks.md
+      - incidents/03-status-updates-and-timelines.md
+      - incidents/04-blameless-postmortems.md
+      - incidents/05-action-items-to-done.md
+      - incidents/06-incident-metrics-and-their-limits.md
+      - Templates:
+          - incidents/templates/status-update.md
+          - incidents/templates/incident-timeline.md
+          - incidents/templates/postmortem.md
+          - incidents/templates/runbook.md
+      - Examples:
+          - incidents/examples/status-update-inc-3104.md
+          - incidents/examples/timeline-inc-3104.md
+          - incidents/examples/postmortem-inc-3104.md
+          - incidents/examples/runbook-payout-pool-saturation.md
+  - Hiring:
+      - hiring/README.md
+      - hiring/01-scorecards-by-level.md
+      - hiring/02-designing-the-interview-loop.md
+      - hiring/03-rubrics-for-each-round.md
+      - hiring/04-debriefs-and-calibration.md
+      - hiring/05-reducing-bias.md
+      - hiring/06-interviewing-with-ai-tools.md
+      - Templates:
+          - hiring/templates/scorecard.md
+          - hiring/templates/interview-loop.md
+          - hiring/templates/interview-feedback.md
+          - hiring/templates/debrief.md
+      - Examples:
+          - hiring/examples/scorecard-senior-engineer-ledger.md
+          - hiring/examples/interview-loop-senior-engineer.md
+          - hiring/examples/feedback-staff-system-design.md
+          - hiring/examples/debrief-c-0412.md
+  - Tech debt:
+      - tech-debt/README.md
+      - tech-debt/01-kinds-of-tech-debt.md
+      - tech-debt/02-the-debt-register.md
+      - tech-debt/03-scoring-by-cost-of-delay.md
+      - tech-debt/04-getting-time-on-the-roadmap.md
+      - tech-debt/05-migrations-and-deprecations.md
+      - Templates:
+          - tech-debt/templates/debt-register.md
+          - tech-debt/templates/migration-plan.md
+          - tech-debt/templates/deprecation-notice.md
+      - Examples:
+          - tech-debt/examples/debt-register-payouts.md
+          - tech-debt/examples/migration-plan-payout-api-v2.md
+          - tech-debt/examples/deprecation-notice-payout-api-v1.md
+  - Contributing: CONTRIBUTING.md

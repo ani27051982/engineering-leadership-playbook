@@ -1,0 +1,32 @@
+# Project word list for cspell: names of fictional people and systems, and terms of art.
+# Author: Animesh Kumar Dubey
+Animesh
+Northwind
+paysvc
+# Fictional people in the worked examples
+Achterberg
+Adeyemi
+Castellanos
+Iyer
+Kowalczyk
+Lindqvist
+Mensah
+Ndlovu
+Okafor
+Osei
+Sørensen
+Wójcik
+# Terms
+codemod
+forecastable
+Goodhart's
+MTTA
+MTTR
+rescored
+unprojected
+workstream
+workstreams
+mmdc
+venv
+pytest
+mkdocs
