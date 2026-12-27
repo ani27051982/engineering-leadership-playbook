@@ -15,8 +15,8 @@ Severity is about **customer and business impact**, not about how hard the techn
 
 | Level | Definition (any one is enough) | Examples at Northwind Ledger | Response |
 |---|---|---|---|
-| SEV1 | Money lost, duplicated or wrong for customers; a core API (postings, payouts) unavailable for more than 5% of requests in a region; a confirmed security breach or personal data exposure | Payouts sent twice; ledger writes failing in a region | Page incident commander and on-call immediately; status updates every 30 minutes; executive informed within 30 minutes; postmortem required |
-| SEV2 | A core API degraded (errors 1% to 5%, or latency SLO missed by 2x); payouts delayed by more than 30 minutes; one large customer fully down | INC-3104: 38% errors for 94 minutes in one region (SEV2 because no money was lost and only one region was affected) | Page on-call; incident commander assigned; updates every 60 minutes; postmortem required |
+| SEV1 | Money lost, duplicated or wrong for customers; a core API (postings, payouts) down in a region, meaning more than half of its requests fail; a confirmed security breach or personal data exposure | Payouts sent twice; ledger writes failing in a region | Page incident commander and on-call immediately; status updates every 30 minutes; executive informed within 30 minutes; postmortem required |
+| SEV2 | A core API degraded in a region (errors from 1% up to half of the requests, or latency SLO missed by 2x); payouts delayed by more than 30 minutes; one large customer fully down | INC-3104: 38% errors for 94 minutes in one region (SEV2 because no money was lost and more than half of the calls still worked) | Page on-call; incident commander assigned; updates every 60 minutes; postmortem required |
 | SEV3 | A non-core feature broken; core API degraded for a small share of customers with a workaround | Statement exports failing; dashboard delays | Handled by on-call in working hours; update at start and end; postmortem optional |
 | SEV4 | No customer impact yet, but a risk if left (a disk at 85%, a failing backup, a near miss) | One replica lagging; certificate expiring in 10 days | Ticket, fixed in normal work |
 
@@ -24,7 +24,7 @@ Severity is about **customer and business impact**, not about how hard the techn
 flowchart TD
     A[Something is wrong] --> B{Money lost, duplicated<br/>or wrong? Security breach?}
     B -- yes --> S1[SEV1]
-    B -- no --> C{Core API errors above 5%<br/>in a region?}
+    B -- no --> C{More than half of a core API's<br/>requests failing in a region?}
     C -- yes --> S1
     C -- no --> D{Core API degraded,<br/>payouts late over 30 min,<br/>or a large customer down?}
     D -- yes --> S2[SEV2]

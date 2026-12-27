@@ -21,7 +21,7 @@ It is not a progress report, a substitute for talking, or a way to get permissio
 
 ## The test
 
-Score the change on five questions. Write a design doc at 4 points or more; write an ADR alone at 2 or 3; at 0 or 1, a good pull request description is enough.
+Score the change on six questions. Write a design doc at 4 points or more; write an ADR alone at 2 or 3; at 0 or 1, a good pull request description is enough.
 
 | Question | Points |
 |---|---|
