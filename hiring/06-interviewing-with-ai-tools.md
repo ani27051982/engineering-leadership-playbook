@@ -77,7 +77,7 @@ Do not use "AI detectors" on code or written answers. They are unreliable, and a
 
 - Interviewers practise the task with the same assistants candidates are likely to use, so they know what a one-prompt answer looks like and where the tools tend to go wrong on it.
 - Feedback forms record which tools the candidate actually used, not only which were allowed (a calibration note from the [C-0412 debrief](examples/debrief-c-0412.md)).
-- Calibration sessions include at least one recorded or written-up session where the candidate used an assistant.
+- Calibration sessions include at least one written-up session where the candidate used an assistant. Use a recording only if the candidate agreed to it in advance and in writing.
 
 ## Checklist
 

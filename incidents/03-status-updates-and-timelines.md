@@ -67,7 +67,7 @@ Every line has a time (UTC), the event, who did it, and evidence: a graph, a log
 | **Hypothesis** | What responders believed, including wrong beliefs | "Hypothesis: database primary overloaded" |
 | (none) | Observations and actions | "Config rollback deployed" |
 
-Wrong hypotheses are the most valuable lines in a timeline. In INC-3104, 20 minutes went on the database because the database is always the first suspect; that observation led to the action item that put config changes on the deploy timeline.
+Wrong hypotheses are the most valuable lines in a timeline. In INC-3104, 13 minutes went on ruling out the database because the database is always the first suspect; that observation led to the action item that put config changes on the deploy timeline.
 
 ### Key timestamps
 

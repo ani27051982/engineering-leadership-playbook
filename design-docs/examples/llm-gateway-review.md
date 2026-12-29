@@ -20,7 +20,7 @@ Fictional: the company, people and findings are invented for teaching.
 
 | Check | Answer | Note |
 |---|---|---|
-| New entry points (APIs, queues, webhooks) are authenticated and authorised | Yes | Workload identity; each use case lists its allowed callers |
+| New entry points (APIs, queues, webhooks) are authenticated and authorised | Yes | Workload identity; a call without one is refused |
 | Secrets come from the secret store, are rotated, and never reach logs | No | Rotation is not described. Condition 1 |
 | Input from users, partners and models is validated at the boundary | Yes | Model output is treated as untrusted text by every caller; the doc says so |
 | The blast radius of a stolen credential is stated and limited | No | A stolen gateway token could spend any team's budget. Condition 2 |
@@ -41,7 +41,7 @@ Fictional: the company, people and findings are invented for teaching.
 |---|---|---|
 | Run cost per month is estimated at today's load and at 3x | Yes | 1,200 today, about 2,400 at 3x |
 | Cost scales with a business metric we can forecast | Yes | Tokens per support conversation and per invoice |
-| There is a budget alert and a named owner | Yes | Per team, alerts at 80% and 100% |
+| There is a budget alert and a named owner | Yes | Per team, alert at 80%, hard stop at 100% |
 | Build cost (engineer-weeks) is in the doc | Yes | 14 |
 
 ## Operability
@@ -51,7 +51,7 @@ Fictional: the company, people and findings are invented for teaching.
 | SLOs are defined and dashboards exist before launch | Yes | 99.9% availability of the gateway itself, 25 ms added p99 |
 | Alerts page on symptoms, with a runbook link each | Yes | Runbooks drafted |
 | The on-call team has reviewed the design | Yes | T. Brandt |
-| Rollback is tested and takes less than 15 minutes | Yes | Config change per team until week 10 |
+| Rollback is tested and takes less than 15 minutes | Yes | Config change per team until week 10 (Invoicing: week 12) |
 | Failure of each dependency is described (timeouts, retries, fallbacks) | Yes | Circuit breaker and retry budget per provider |
 
 ## Verdict
@@ -60,4 +60,4 @@ Approve with conditions:
 
 1. Provider keys rotate every 30 days automatically, and rotation is tested in staging before week 6. Owner: A. Varga. Due: 20 May.
 2. Gateway tokens are scoped to one use case, so a stolen token can spend only that use case's budget. Owner: A. Varga. Due: before week 7.
-3. Retention for stored prompts is decided and automated before the first team with personal data moves (week 9). Owner: D. Achterberg. Due: 20 April.
+3. Retention for stored prompts is decided and automated before the first team with personal data moves (week 9). Owner: D. Achterberg. Due: 17 April.

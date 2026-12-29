@@ -18,7 +18,7 @@ Two complete design docs from Northwind Ledger, the fictional company used throu
 
 ### Why the Context works
 
-It opens with a table of six measured numbers, three of which are the problems (p99 at 340 ms against a 250 ms SLO, lock timeouts, 2 to 6 hours for an as-of query). It names an incident by ID with its cost. A reviewer from another team can see within a minute why this is urgent and why now: the next peak is 4,000 postings per second on one account and the current ceiling is 900.
+It opens with a table of six measured numbers, three of which are the problems (p99 at 340 ms against a 250 ms SLO, lock timeouts, 2 to 6 hours for an as-of query). It names an incident by ID with its cost. A reviewer from another team can see within a minute why this is urgent and why now: the next peak is 4,000 postings per second, one large sale can put most of them on one account, and the current ceiling per account is 900.
 
 ### The goals are testable
 
@@ -46,7 +46,7 @@ The SRE reviewer's blocking comment was on the risk table: projection lag had a 
 
 ### The Context table makes cost and risk visible per team
 
-One row per team: use, call volume, monthly spend and whether prompts contain personal data. That table did more to get agreement than any argument: three of five teams were sending personal data without an agreement, and nobody had seen the numbers side by side.
+One row per team: use, call volume, monthly spend and whether prompts contain personal data. That table did more to get agreement than any argument: three of five teams were sending personal data, two of them without an agreement, and nobody had seen the numbers side by side.
 
 ### Privacy is a goal with a number
 
@@ -58,7 +58,7 @@ The deciding criterion was "central control of keys and egress", which only opti
 
 ### The rollout orders teams by risk
 
-Teams with no personal data move first, then teams with personal data and redaction enforcing, then the team whose quality is most sensitive to redaction. The egress firewall in week 10 is what makes 100% adoption a fact rather than a hope; without it, the goal "100% of calls through the gateway" would rely on goodwill.
+Teams with no personal data move first, then teams with personal data and redaction enforcing, then the team whose quality is most sensitive to redaction. The egress firewall, closed in week 10 and in week 12 for the last team, is what makes 100% adoption a fact rather than a hope; without it, the goal "100% of calls through the gateway" would rely on goodwill.
 
 ### The review added three conditions
 

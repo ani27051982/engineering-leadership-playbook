@@ -11,11 +11,11 @@ Owner: Payouts team · Last tested: 2 December (game day) · Dashboard: "Payouts
 
 ## Alert
 
-`PayoutPoolWaitHigh` fires when the p95 time an API handler waits for a database connection is above 500 ms for 3 minutes, in any region. Normal p95 wait is under 5 ms. The threshold leaves room for short bursts during deploys (up to 200 ms for under a minute) and fires about 20 minutes before the API's 30-second timeout would cause errors at the rate seen in INC-3104.
+`PayoutPoolWaitHigh` fires when the p95 time an API handler waits for a database connection is above 500 ms for 3 minutes, in any region. Normal p95 wait is under 5 ms. The threshold leaves room for short bursts during deploys (up to 200 ms for under a minute) and is far below the API's 30-second timeout. In INC-3104 the wait jumped to 28 seconds at 09:04; this alert would have fired at about 09:07, 16 minutes before the one we had.
 
 ## Impact
 
-API calls slow down and then time out; payout creation and status checks fail for marketplaces in the affected region. If the alert does not clear within 15 minutes, or the payout API error rate passes 5%, declare a SEV2. If month-end payouts are running, declare a SEV1.
+API calls slow down and then time out; payout creation and status checks fail for marketplaces in the affected region. If the alert does not clear within 15 minutes, or the payout API error rate passes 1%, declare a SEV2; if month-end payouts are running, declare it at once. If more than half of the calls fail, or a payout may have been sent twice, declare a SEV1.
 
 ## Diagnose
 

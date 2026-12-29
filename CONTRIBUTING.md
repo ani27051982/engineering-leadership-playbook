@@ -58,7 +58,7 @@ Fictional: the company, systems, commands and numbers are invented for teaching.
 -->
 ```
 
-It must contain every required heading of that template, each with real content (text other than comments and sub-headings) and no leftover placeholders: `TODO`, `TBD`, `FIXME`, `XXX`, `{{ ... }}` or `<...>`. Placeholders inside code spans and code blocks are allowed, for example a command that takes `--region <region>`.
+It must contain every required heading of that template, each with real content (text other than comments, sub-headings, blank list items and tables with no filled row), and the whole file must be free of leftover placeholders: `TODO`, `TBD`, `FIXME`, `XXX`, `{{ ... }}` or `<...>`. Placeholders inside code spans and code blocks are allowed, for example a command that takes `--region <region>`.
 
 ## What `make check` verifies
 
@@ -67,7 +67,7 @@ It must contain every required heading of that template, each with real content 
 | Markdown style | markdownlint-cli2 (`.markdownlint-cli2.jsonc`) | Style rules are broken |
 | Spelling | cspell (`cspell.json`, `project-words.txt`) | An unknown word appears; add real names and terms to `project-words.txt` |
 | Diagrams | `tools/render_mermaid.mjs` with mmdc | Any Mermaid block fails to render |
-| Structure | `tools/check_templates.py` | A byline is missing, a section README misses a link, a template loses a required section, or an example leaves one out, empty or with a placeholder |
+| Structure | `tools/check_templates.py` | A byline is missing, a section README misses a link, a template loses a required section, or an example leaves one out or empty, or keeps a placeholder anywhere |
 | Checker tests | pytest with `--cov-fail-under=90` | A test fails or line coverage of `tools/` falls below 90% |
 | Site | `mkdocs build --strict` | A page has a broken internal link or the build warns |
 | Links (CI, or `make links`) | lychee | An internal link is broken, or an external link fails after retries |

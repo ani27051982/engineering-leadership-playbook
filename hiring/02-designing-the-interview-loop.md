@@ -34,7 +34,7 @@ Fill in a grid of competencies against rounds, marking P (primary) and S (second
 
 | Problem | How it shows | Fix |
 |---|---|---|
-| A competency with no P | Column of blanks or only S | Add it as primary to a round, or drop it from the scorecard |
+| A competency with no P | Row of blanks or only S | Add it as primary to a round, or drop it from the scorecard |
 | A round with three or more P | Too much to measure in one hour | Move one to another round |
 | A competency only in one round | One interviewer's view decides it | Add a secondary elsewhere |
 

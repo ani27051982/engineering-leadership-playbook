@@ -10,8 +10,8 @@ accept = ["200..=299", "429"]
 # Inputs are passed explicitly (see the Makefile and docs.yml), so node_modules,
 # the docs/ symlinks and the test fixtures are never scanned.
 exclude = [
-  # This repository is private: its pages, workflow badges and badge branch
-  # return 404 to anonymous requests.
+  # This repository's own pages and badges are not checked here: this same
+  # workflow rewrites the badge while the links are being checked.
   '^https://github\.com/ani27051982/engineering-leadership-playbook',
   '^https://raw\.githubusercontent\.com/ani27051982/',
   '^https://img\.shields\.io/endpoint',

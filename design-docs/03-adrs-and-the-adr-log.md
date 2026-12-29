@@ -26,7 +26,7 @@ Do not write ADRs for choices that a linter, a code review or a library default 
 
 | Section | Length | What makes it good |
 |---|---|---|
-| Status | One line | Proposed, Accepted, Deprecated or Superseded by ADR-NNNN |
+| Status | One line | Proposed, Accepted, Rejected, Deprecated or Superseded by ADR-NNNN |
 | Context | 2 to 3 paragraphs | The forces and the numbers, written for someone with no background |
 | Decision | 1 paragraph, "We will..." | Specific enough that a code reviewer can tell whether a change follows it |
 | Consequences | 3 to 6 bullets | Both the good and the bad, and what to monitor |

@@ -25,7 +25,7 @@ Each row is one piece of debt with measurable interest (see [guide 01](01-kinds-
 | Status | Open, Scheduled (with sprint or quarter), In progress, Done |
 | Owner | One person, once scheduled |
 
-Keep it to 10 to 25 rows per team. If there are more, the bottom of the list is not debt you will pay in the next year; archive it and let it come back if its interest grows.
+Keep it to 25 rows at most per team; many teams need only 5 to 15. If there are more, the bottom of the list is not debt you will pay in the next year; archive it and let it come back if its interest grows.
 
 ## Where items come from
 
@@ -49,7 +49,7 @@ The point of the numbers is to rank, not to forecast. Rough is fine; consistent 
 - **Risk**: likelihood per year times impact. Agree impact figures for money-related risks with Finance once, then reuse them.
 - **Duration**: elapsed weeks for the people who would do the work, not ideal engineer-days.
 
-Round to two significant figures. A CD3 of 525 against 570 is a tie; decide on the interest profile or the owner's availability.
+Keep the exact result so that totals add up, but compare at two significant figures. A CD3 of 525 against 570 is a tie; decide on the interest profile or the owner's availability.
 
 ## The monthly review
 
@@ -96,7 +96,7 @@ Once a quarter, roll the team registers up into one page for the engineering lea
 
 ## Checklist
 
-- [ ] 10 to 25 items, each with numeric interest.
+- [ ] At most 25 items, each with numeric interest.
 - [ ] CD3 computed consistently for every item.
 - [ ] Fixed-date items marked and scheduled backwards from the date.
 - [ ] Monthly review on the calendar, logged in the register.

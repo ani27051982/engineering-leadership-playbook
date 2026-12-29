@@ -25,7 +25,7 @@ Cost of delay per week = (engineer-hours lost per week x loaded hourly cost) + (
 |---|---|
 | Engineer-hours lost per week | {{ e.g. from the "toil" label on tickets, or a two-week time diary }} |
 | Loaded hourly cost | {{ the figure finance gives, e.g. 95 per hour }} |
-| Incident cost per week | {{ SEV-weighted minutes x cost per minute, averaged over 13 weeks }} |
+| Incident cost per week | {{ incidents per year x agreed cost per incident at that severity / 52 }} |
 | Risk cost per week | {{ likelihood per year x impact / 52 }} |
 
 ## Register

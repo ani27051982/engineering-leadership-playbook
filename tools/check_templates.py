@@ -15,9 +15,10 @@ Rules (see CONTRIBUTING.md for the reasons):
 4. A worked example is ``<section>/examples/<file>.md``. Its header comment
    names the template it fills with a line ``template: <name>``. The example
    must contain every required heading of that template, each with a
-   non-empty body, and no leftover placeholders (``TODO``, ``TBD``,
-   ``FIXME``, ``XXX``, ``{{ like this }}`` or ``<like this>``). Templates
-   write their hints in double braces so the hints stay visible on the site.
+   non-empty body (a table without a filled row counts as empty), and no
+   leftover placeholders anywhere in the file (``TODO``, ``TBD``, ``FIXME``,
+   ``XXX``, ``{{ like this }}`` or ``<like this>``). Templates write their
+   hints in double braces so the hints stay visible on the site.
 5. Each section README links to every guide, template and example in it.
 
 Usage:
@@ -32,6 +33,7 @@ from __future__ import annotations
 import argparse
 import re
 import sys
+from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -49,7 +51,9 @@ COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
 INLINE_CODE_RE = re.compile(r"`[^`\n]*`")
 WORD_PLACEHOLDER_RE = re.compile(r"\b(TODO|TBD|FIXME|XXX)\b")
 ANGLE_RE = re.compile(r"<([^<>\n]+)>")
-BRACE_RE = re.compile(r"\{\{[^{}\n]*\}\}")
+BRACE_RE = re.compile(r"\{\{[^{}]*\}\}")
+TABLE_RULE_RE = re.compile(r"^\|?[ :|-]*-[ :|-]*\|?$")
+LIST_MARKER_RE = re.compile(r"^(?:[-*+]|\d+[.)])(?:\s+|$)")
 ALLOWED_TAGS = {"br", "br/", "br /", "sub", "/sub", "sup", "/sup", "kbd", "/kbd",
                 "details", "/details", "summary", "/summary"}
 LINK_RE = re.compile(r"\]\(\s*<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)")
@@ -124,10 +128,18 @@ def sections_of(text: str) -> dict[str, str]:
 
 
 def has_content(body: str) -> bool:
-    """True when the body has text other than comments and sub-headings."""
-    for line in COMMENT_RE.sub("", body).splitlines():
-        stripped = line.strip()
-        if stripped and not stripped.startswith("#"):
+    """True when the body has text of its own.
+
+    Comments, sub-headings, rules, empty list items and a table's header,
+    separator and blank rows do not count.
+    """
+    lines = [line.strip() for line in COMMENT_RE.sub("", body).splitlines()]
+    for line, following in zip(lines, [*lines[1:], ""]):
+        if line.startswith("#") or TABLE_RULE_RE.match(line):
+            continue
+        if "|" in line and "|" in following and TABLE_RULE_RE.match(following):
+            continue
+        if re.search(r"\w", LIST_MARKER_RE.sub("", line)):
             return True
     return False
 
@@ -137,7 +149,7 @@ def placeholders(body: str) -> list[str]:
     text = "\n".join(strip_code(COMMENT_RE.sub("", body)))
     text = INLINE_CODE_RE.sub("", text)
     found = [m.group(1) for m in WORD_PLACEHOLDER_RE.finditer(text)]
-    found += [m.group(0) for m in BRACE_RE.finditer(text)]
+    found += [re.sub(r"\s+", " ", m.group(0)) for m in BRACE_RE.finditer(text)]
     for match in ANGLE_RE.finditer(text):
         inner = match.group(1).strip()
         if inner.lower() in ALLOWED_TAGS or re.match(r"^(https?://|mailto:)", inner):
@@ -210,17 +222,23 @@ def check_example(path: Path, root: Path, templates: dict[str, Template], report
         report.add(path, root, f"example names unknown template '{name}'")
         return
     present = sections_of(text)
+    outside = Counter(placeholders(text))
     for heading in template.required:
         body = present.get(normalise(heading))
         if body is None:
             report.add(path, root, f"missing section '## {heading}' required by template '{name}'")
-        elif not has_content(body):
+            continue
+        left = placeholders(body)
+        outside.subtract(left)
+        if not has_content(body):
             report.add(path, root, f"section '## {heading}' is empty")
-        else:
-            left = placeholders(body)
-            if left:
-                shown = ", ".join(sorted(set(left)))
-                report.add(path, root, f"section '## {heading}' still has placeholders: {shown}")
+        elif left:
+            shown = ", ".join(sorted(set(left)))
+            report.add(path, root, f"section '## {heading}' still has placeholders: {shown}")
+    leftover = sorted(outside + Counter())
+    if leftover:
+        report.add(path, root, "text outside the required sections still has placeholders: "
+                   + ", ".join(leftover))
 
 
 def linked_targets(text: str) -> set[str]:

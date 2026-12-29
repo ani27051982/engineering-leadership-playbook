@@ -37,7 +37,7 @@ Migrate consumers onto v2 rather than rebuild v1 behind v2, because v1's contrac
 | 2. Announce | Phase 1 done | Deprecation notice sent; account managers brief their marketplaces; internal teams get tickets | All 42 consumers acknowledged | 3 February |
 | 3. Migrate | Notice sent | Self-serve upgrades; assisted calls for custom clients; we build the file adapter and move the internal jobs | v1 traffic below 2% of payout requests | February to May |
 | 4. Warn and brown out | v1 traffic below 5% | Deprecation headers on every v1 response; scheduled 15-minute brownouts on 3 dates, announced 2 weeks ahead | v1 traffic below 0.2%; every remaining consumer has a dated plan | May to June |
-| 5. Remove | Zero v1 calls for 14 days | v1 routes return 410 Gone for 2 weeks, then the code is deleted | Code, alerts, dashboards and docs for v1 removed | July |
+| 5. Remove | Phase 4 done; every extension is granted by name and ends by 17 July | v1 routes return 410 Gone from 1 July, except for consumers with an extension; the code is deleted on 31 July | Zero v1 calls for 14 days before the deletion; code, alerts, dashboards and docs for v1 removed | 1 to 31 July |
 
 ## Rollback
 

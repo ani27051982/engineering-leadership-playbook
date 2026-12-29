@@ -34,7 +34,7 @@ The posting engine turns API requests ("move 120.00 from the marketplace float t
 
 Three things hurt:
 
-1. **Hot rows.** Every posting to a float account takes a row lock on the same `balances` row. Throughput on one float account tops out near 900 postings per second in load tests, and we expect 4,000 at next year's peak.
+1. **Hot rows.** Every posting to a float account takes a row lock on the same `balances` row. Throughput on one float account tops out near 900 postings per second in load tests. We expect a peak of 4,000 this Black Friday, and one large marketplace's sale can put most of it on one float account.
 2. **No history.** Finance closes the month by asking for balances "as of" a timestamp. The `postings` table has the movements, but corrections were applied as in-place updates until last year, so replaying them does not reproduce the stored balance for 0.3% of accounts.
 3. **INC-2291.** A retry after a lock timeout posted a payout twice for 212 sellers. The idempotency key was checked before the transaction, not inside it. We fixed that bug, but the design makes the class of bug easy to write.
 
@@ -49,7 +49,7 @@ Three things hurt:
 
 **Non-goals:**
 
-- Moving off PostgreSQL. The team runs it well and the data volume (about 9 TB in 7 years) does not need anything else.
+- Moving off PostgreSQL. The team runs it well and the data volume (about 15 TB in 7 years) does not need anything else.
 - Multi-region writes. The ledger stays single-writer in one region; the read replicas in the second region are unchanged.
 - Changing the public API. Clients keep calling the same endpoints with the same payloads.
 - Real-time analytics on the journal. The data platform team will consume the change stream separately.
@@ -69,17 +69,36 @@ Three things hurt:
 
 ```mermaid
 flowchart LR
-    API[posting API] -->|append, one transaction| J[(journal_entries<br/>append-only, partitioned by month)]
-    J -->|same transaction| O[(outbox)]
+    API[posting API] -->|1. claim the key| K
+    API -->|2. append two entries| J
+    API -->|3. queue the event| O
+    subgraph TX[one PostgreSQL transaction]
+        K[(posting_keys<br/>idempotency key as<br/>primary key)]
+        J[(journal_entries<br/>append-only,<br/>partitioned by month)]
+        O[(outbox)]
+    end
     O --> R[projection workers]
     R --> B[(account_balances<br/>projection)]
-    R --> S[(daily snapshots)]
+    R --> S[(daily snapshots<br/>projection)]
     Q[balance query] --> B
     H[as-of query] --> S
     H --> J
+    subgraph KEY[Color key]
+        direction TB
+        k1[APIs and queries] ~~~ k2[Written in the posting transaction]
+        k2 ~~~ k3[Workers] ~~~ k4[Projections, can be rebuilt]
+    end
+    classDef caller fill:#dbeafe,stroke:#1d4ed8,color:#111827
+    classDef truth fill:#dcfce7,stroke:#15803d,color:#111827
+    classDef worker fill:#fef3c7,stroke:#b45309,color:#111827
+    classDef proj fill:#ede9fe,stroke:#6d28d9,color:#111827
+    class API,Q,H,k1 caller
+    class K,J,O,k2 truth
+    class R,k3 worker
+    class B,S,k4 proj
 ```
 
-Each posting appends two rows to `journal_entries` in one transaction. A unique constraint on `(idempotency_key)` makes a retry a no-op. The current balance is a projection kept by workers that read the outbox in order; for float accounts the projection is updated in batches of up to 500 entries every 50 ms, so the hot row disappears from the write path. Overdraft checks for ordinary accounts read the projection plus the unprojected tail (bounded by the lag alarm); float accounts are allowed to go negative within a limit and are not checked per posting. An as-of query reads the nearest daily snapshot and adds the entries since.
+Each posting appends two rows to `journal_entries` in one transaction. The same transaction first inserts the idempotency key into `posting_keys`, a small table without partitions where the key is the primary key, so a retry fails there and becomes a no-op. The constraint cannot sit on `journal_entries` itself: one posting writes two rows with the same key, and PostgreSQL only accepts a unique constraint on a partitioned table if it includes the partition column, which would let the same key in again next month. The current balance is a projection kept by workers that read the outbox in order; for float accounts the projection is updated in batches of up to 500 entries every 50 ms, so the hot row disappears from the write path. Overdraft checks for ordinary accounts lock that account's row, then read the projection plus the unprojected tail (bounded by the lag alarm), so two withdrawals at the same moment cannot both pass; float accounts are allowed to go negative within a limit and are not checked per posting. An as-of query reads the last daily snapshot before the timestamp and adds the entries between the two.
 
 The pattern, its failure modes and a runnable version are in [event sourcing and CQRS](https://github.com/ani27051982/engineering-tutorials/tree/main/system-design/event-sourcing-cqrs); the outbox is described in [transactional outbox](https://github.com/ani27051982/engineering-tutorials/tree/main/system-design/patterns/transactional-outbox).
 
@@ -95,7 +114,7 @@ Split each float account into 16 sub-accounts and sum them on read; add a trigge
 
 ## Decision
 
-Option A. It meets every goal at about two thirds of the cost of option B and keeps us on technology we already run. The deciding criteria were the exact history (Finance's month-end close) and removing the hot row from the write path. We give up read-your-own-write on float account balances: they can be up to 5 seconds stale in normal operation. Finance confirmed in writing that this is acceptable. The decision is recorded in ADR-0007; the projection rebuild rule is ADR-0008.
+Option A. It meets every goal at about two thirds of the effort of option B and less than half its run cost, and keeps us on technology we already run. The deciding criteria were the exact history (Finance's month-end close) and removing the hot row from the write path. We give up read-your-own-write on float account balances: they can be up to 5 seconds stale in normal operation. Finance confirmed in writing that this is acceptable. The decision is recorded in ADR-0007; the projection rebuild rule is ADR-0008.
 
 ## Risks
 
@@ -124,6 +143,7 @@ SRE on-call is briefed before each step, and Ledger Core has a second on-call du
 | Build | 26 engineer-weeks (3 engineers for about 9 weeks) |
 | Storage | +2.1 TB in year one, about +1,400 a month |
 | Compute for projection workers and the larger primary | +1,700 a month |
+| Run cost at 3x today's load | about +9,300 a month if storage and compute both grow in line with postings |
 | On-call | One more alert family; expect 1 to 2 pages a month in the first quarter |
 | Cost of not doing it | At the expected peak, lock timeouts would fail an estimated 2% to 4% of postings for several hours; INC-2291 alone took 140 engineer-hours and 212 manual corrections |
 

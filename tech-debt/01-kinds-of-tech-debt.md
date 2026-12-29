@@ -31,13 +31,14 @@ quadrantChart
     quadrant-2 Deliberate and reckless
     quadrant-3 Inadvertent and reckless
     quadrant-4 Inadvertent and prudent
-    Ship v1 without idempotency keys to make launch date: [0.7, 0.8]
+    Ship v1 without idempotency keys: [0.72, 0.85]
     No design for retries at all: [0.2, 0.25]
-    Shared pool when batch volume was small: [0.75, 0.3]
+    Shared pool while batch was small: [0.74, 0.65]
+    Flag store that later needed audits: [0.74, 0.3]
     Skip tests to hit a demo: [0.25, 0.75]
 ```
 
-This two-axis view (deliberate or inadvertent, prudent or reckless) is a common way to talk about origins. It matters for blame-free conversations and for prevention, but it does not change the priority: a prudent shortcut and a reckless one cost the same interest. Prioritise on interest, discussed in [guide 03](03-scoring-by-cost-of-delay.md).
+This two-axis view (deliberate or inadvertent, prudent or reckless) is Martin Fowler's [technical debt quadrant](https://martinfowler.com/bliki/TechnicalDebtQuadrant.html), a common way to talk about origins. It matters for blame-free conversations and for prevention, but it does not change the priority: a prudent shortcut and a reckless one cost the same interest. Prioritise on interest, discussed in [guide 03](03-scoring-by-cost-of-delay.md).
 
 ## The kinds, and how each charges interest
 
@@ -46,13 +47,13 @@ This two-axis view (deliberate or inadvertent, prudent or reckless) is a common 
 | **Code debt** | Duplicated validation logic in five handlers; a hand-rolled feature flag store | Slower changes; bugs fixed in one copy and not the others | Lead time for changes in the area; bugs that recur |
 | **Architecture debt** | Shared connection pool for API and batch work; payout API v1 without idempotency keys | Incidents; changes that need several teams; scaling ceilings | Incidents by contributing factor; cross-team change count |
 | **Test debt** | Flaky integration suite (22% of runs retried); no tests around rounding | Slow CI, fear of changing code, escaped bugs | CI retry rate, time to green, escaped defects |
-| **Dependency debt** | PostgreSQL 13 nearing end of support; an SDK pinned to an old major version | Security exposure; a forced, rushed upgrade at the worst time | Versions behind; end-of-support dates |
+| **Dependency debt** | PostgreSQL 14 nearing end of support; an SDK pinned to an old major version | Security exposure; a forced, rushed upgrade at the worst time | Versions behind; end-of-support dates |
 | **Infrastructure debt** | Hand-built servers; config outside version control; config changes without a canary | Drift, slow recovery, change-caused incidents | Time to rebuild an environment; change failure rate |
 | **Operational debt (toil)** | Bank return files reconciled by hand every morning | Engineer-hours every week; mistakes in manual steps | Hours per week, from a time diary or tickets labelled `toil` |
-| **Documentation and knowledge debt** | One person knows the batch pause flag | Slow incidents; bus factor of one | Incident response delays; questions in support channels |
+| **Documentation and knowledge debt** | Only two people know the batch pause flag | Slow incidents; work stops when someone is away | Incident response delays; questions in support channels |
 | **Data debt** | Inconsistent currency fields; corrections applied in place historically | Wrong reports; slow, manual investigations | Data quality checks failing; reconciliation effort |
 
-Notice how many of these appear in the [INC-3104 postmortem](../incidents/examples/postmortem-inc-3104.md): architecture debt (shared pool), infrastructure debt (config without canary), code debt in the SDK (retries without jitter), documentation debt (stale runbook, one person knowing a flag). Postmortems are one of the best sources of register items.
+Notice how many of these appear in the [INC-3104 postmortem](../incidents/examples/postmortem-inc-3104.md): architecture debt (shared pool), infrastructure debt (config without canary), code debt in the SDK (retries without jitter), documentation debt (stale runbook, only two people knowing a flag). Postmortems are one of the best sources of register items.
 
 ## Interest profiles
 

@@ -61,6 +61,10 @@ def test_sections_of_last_section_runs_to_end():
     ("### Sub-heading only\n", False),
     ("### Sub\n- item\n", True),
     ("", False),
+    ("| Check | Answer |\n|---|---|\n| | |\n", False),
+    ("| Check | Answer |\n|:--|--:|\n| Backups | Yes |\n", True),
+    ("- \n1.\n- [ ]\n\n---\n", False),
+    ("- [ ] Rotate the key\n", True),
 ])
 def test_has_content(body, expected):
     assert ct.has_content(body) is expected
@@ -72,6 +76,7 @@ def test_has_content(body, expected):
     ("TBD and FIXME and XXX", ["TBD", "FIXME", "XXX"]),
     ("Todo is fine in lower case; so is TODOS", []),
     ("Fill {{ name }} here", ["{{ name }}"]),
+    ("Fill {{ a hint that\nruns over two lines }} here", ["{{ a hint that runs over two lines }}"]),
     ("Fill <team name> here", ["<team name>"]),
     ("Line<br>break and <sub>x</sub> and <kbd>K</kbd>", []),
     ("See <https://example.com/x> or <mailto:a@b.c>", []),
@@ -201,6 +206,27 @@ def test_example_with_placeholder_fails(good_tree):
     path.write_text(path.read_text().replace("Expand the volume.", "Expand the volume. TBD"))
     assert errors_for(good_tree) == [
         "alpha/examples/filled.md: section '## Next steps:' still has placeholders: TBD"]
+
+
+@pytest.mark.parametrize("old, new, shown", [
+    ("# Check: disk space", "# Check: {{ name }}", "{{ name }}"),
+    ("## Alert\n", "| Date | <date> |\n\n## Alert\n", "<date>"),
+    ("1. Expand the volume.\n", "1. Expand the volume.\n\n## Extra section\n\nTODO\n", "TODO"),
+])
+def test_placeholder_outside_the_required_sections_fails(good_tree, old, new, shown):
+    path = good_tree / "alpha" / "examples" / "filled.md"
+    text = path.read_text()
+    assert text.count(old) == 1
+    path.write_text(text.replace(old, new))
+    assert errors_for(good_tree) == [
+        f"alpha/examples/filled.md: text outside the required sections still has placeholders: {shown}"]
+
+
+def test_example_section_with_an_unfilled_table_fails(good_tree):
+    path = good_tree / "alpha" / "examples" / "filled.md"
+    path.write_text(path.read_text().replace(
+        "1. Expand the volume.\n", "| Step | Owner |\n|---|---|\n| | |\n"))
+    assert errors_for(good_tree) == ["alpha/examples/filled.md: section '## Next steps:' is empty"]
 
 
 def test_template_losing_a_section_fails(good_tree):

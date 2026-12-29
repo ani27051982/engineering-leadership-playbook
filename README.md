@@ -65,7 +65,7 @@ make links   # lychee, if installed
 | `make site` | `mkdocs build --strict` with the Material theme |
 | `make links` | lychee: internal links offline, then external links |
 
-The "Docs" workflow runs the same checks on every push and pull request, publishes the checker's coverage badge, and uploads the built site as an artifact (the repository is private, so the site is not published to GitHub Pages).
+The "Docs" workflow runs the same checks on every push and pull request, publishes the checker's coverage badge, and uploads the built site as an artifact (it is not published to GitHub Pages).
 
 ## Repository layout
 

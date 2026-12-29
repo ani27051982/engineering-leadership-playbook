@@ -17,7 +17,7 @@ Date: {{ YYYY-MM-DD }} · Deciders: {{ names }} · Design doc: {{ link or "none"
 
 ## Status
 
-{{ Proposed / Accepted / Deprecated / Superseded by ADR-NNNN. Never edit an accepted ADR's decision: write a new ADR that supersedes it. }}
+{{ Proposed / Accepted / Rejected / Deprecated / Superseded by ADR-NNNN. Never edit an accepted ADR's decision: write a new ADR that supersedes it. }}
 
 ## Context
 

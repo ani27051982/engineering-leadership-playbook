@@ -7,7 +7,7 @@ Author: Animesh Kumar Dubey
 
 Author: Animesh Kumar Dubey
 
-A design doc costs its author two to five days and each reviewer one to two hours. At Northwind Ledger (a fictional payments company used throughout this playbook) a typical doc has five reviewers, so a doc costs roughly 25 to 50 engineer-hours before a line of code is written. That is cheap for a change that would cost 20 engineer-weeks to undo, and wasteful for one you can revert in an afternoon. This guide gives you a test for telling the two apart.
+A design doc costs its author two to five days and each reviewer one to two hours. At Northwind Ledger (a fictional payments company used throughout this playbook) a typical doc has five reviewers, so a doc costs roughly 20 to 50 engineer-hours before a line of code is written. That is cheap for a change that would cost 20 engineer-weeks to undo, and wasteful for one you can revert in an afternoon. This guide gives you a test for telling the two apart.
 
 ## What a design doc is for
 
@@ -83,7 +83,7 @@ A doc written after the fact is still useful as a record; call it what it is ("d
 | Team-level design doc | 3 to 6 pages | 3 to 5, one per concern |
 | Cross-team or org-wide RFC | 6 to 12 pages, with appendices | 5 to 8, plus an open comment period |
 
-Past 12 pages, split the doc. Reviewers stop reading carefully after about 20 minutes, and the comments thin out in the second half.
+Past 12 pages, split the doc. Few reviewers read that much carefully, and the comments thin out in the second half.
 
 ## Checklist before you start
 

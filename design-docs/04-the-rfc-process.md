@@ -7,7 +7,7 @@ Author: Animesh Kumar Dubey
 
 Author: Animesh Kumar Dubey
 
-An RFC (request for comments) is a design doc with a wider audience and a fixed timetable. Use it when a decision affects several teams or the whole engineering organisation: a new primary language, a shared platform, a change to how every service authenticates. Team-level designs do not need it; the overhead is about two weeks of calendar time.
+An RFC (request for comments) is a design doc with a wider audience and a fixed timetable. Use it when a decision affects several teams or the whole engineering organisation: a new primary language, a shared platform, a change to how every service authenticates. Team-level designs do not need it; the overhead is about three weeks of calendar time.
 
 ## When to use an RFC
 
@@ -24,8 +24,8 @@ An RFC (request for comments) is a design doc with a wider audience and a fixed 
 flowchart LR
     A[Draft<br/>author + sponsor] --> B[Shepherd review<br/>2 to 3 days]
     B --> C[Open comment period<br/>10 working days]
-    C --> D{Blocking comments<br/>resolved?}
-    D -- no --> E[Revise<br/>or escalate]
+    C --> D{Blocking comments<br/>resolved, or listed<br/>for the deciders?}
+    D -- no --> E[Revise]
     E --> C
     D -- yes --> F[Final comment period<br/>3 working days]
     F --> G[Decision meeting<br/>30 minutes]

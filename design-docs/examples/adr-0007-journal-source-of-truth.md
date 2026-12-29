@@ -23,7 +23,7 @@ We will store every balance change as an immutable entry in `journal_entries`, a
 
 ## Consequences
 
-- Posting no longer locks a balance row, which removes the hot-row ceiling.
+- Posting to a float account no longer locks a balance row, which removes the hot-row ceiling.
 - Any balance at any past moment can be computed exactly.
 - A retried posting is rejected by the unique constraint inside the transaction.
 - Balance reads can be stale by the projection lag (alarm at 5 seconds). Callers that need an exact figure, such as payouts, must read the journal tail.
@@ -32,5 +32,5 @@ We will store every balance change as an immutable entry in `journal_entries`, a
 
 ## Alternatives rejected
 
-- Journal in a log broker: meets the goals but adds an unfamiliar system on the money path for about 15 more engineer-weeks.
+- Journal in a log broker: meets the goals but adds an unfamiliar system on the money path for about 14 more engineer-weeks.
 - Sharded float accounts with an audit table: cheaper, but history starts only from launch and the double-posting bug class remains.

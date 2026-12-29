@@ -73,7 +73,7 @@ Ban **"culture fit"** as a criterion. Replace it with the specific behaviours yo
 
 ## Measuring whether it works
 
-Track by stage and, where you have the data lawfully and with consent, by group:
+Track by stage and, where the law allows you to collect the data, by group. Ask for it as an optional self-report, keep it away from everyone who scores or decides, and have employment counsel check the form for each country you hire in:
 
 | Stage | Measure | Signal |
 |---|---|---|
@@ -89,7 +89,7 @@ Small numbers are noisy: with 40 hires a year, a single quarter's gap means litt
 ## What not to do
 
 - **Do not lower the bar for some groups.** It harms the people hired and the trust in the process. Remove bias from the bar instead.
-- **Do not rely on training alone.** A one-hour unconscious-bias session without process changes has little measurable effect.
+- **Do not rely on training alone.** A one-hour unconscious-bias session without process changes has little measurable effect on behaviour.
 - **Do not hide gaps.** If a round has a gap, fix it openly; interviewers usually respond well to data about their own scoring.
 
 ## Checklist

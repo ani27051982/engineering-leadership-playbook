@@ -40,7 +40,7 @@ Doing A first: B waits 8 weeks, costing 8,000; A waits 0. Total delay cost 8,000
 |---|---|---|
 | Time diary, two weeks | Good | Engineers log time on the debt's symptoms; repeat yearly |
 | Tickets labelled `toil` with time spent | Fair | Undercounts interruptions |
-| CI data (retries, waiting time) | Good for test debt | 22% retried runs x 14 minutes x 380 runs a week is about 19 hours |
+| CI data (retries, waiting time) | Good for test debt | 22% retried runs x 14 minutes x 350 runs a week is about 18 hours |
 | Asking people | Poor | People underestimate repeated small costs |
 
 Multiply by a loaded hourly cost agreed with Finance (salary, benefits, overhead). The Payouts example uses 95.
@@ -80,7 +80,7 @@ From the [Payouts register](examples/debt-register-payouts.md), hourly cost 95, 
 | TD-06 Config skips canary | 0 | 2 x 35,000 / 52 = 1,346 | 0 | 1,346 | 6 | 224 | 3 |
 | TD-04 Payout API v1 | 6 x 95 = 570 | 0 | 60,000 / 52 = 1,154 | 1,724 | 10 | 172 | 4 |
 | TD-08 Hand-rolled flags | 3 x 95 = 285 | 0 | 0 | 285 | 5 | 57 | 5 |
-| TD-07 PostgreSQL 13 end of support | 0 | 0 | 0 until the date | fixed date | 5 | n/a | By date |
+| TD-07 PostgreSQL 14 end of support | 0 | 0 | 0 until the date | fixed date | 5 | n/a | By date |
 
 TD-04 has a high cost of delay but ranks fourth because it takes ten weeks. That is the right answer for scheduling order, and a reason to split it: the SDK release (2 weeks, removes most risk for 31 marketplaces) has a much higher CD3 than the long tail.
 
@@ -108,7 +108,7 @@ Product managers can estimate cost of delay for features too: revenue per week f
 
 | Limit | Mitigation |
 |---|---|
-| Numbers look more precise than they are | Two significant figures; show ranges for risk items |
+| Numbers look more precise than they are | Compare at two significant figures; show ranges for risk items |
 | Risk estimates are judgement | Write down the reasoning; revisit after incidents |
 | Morale and hiring effects are hard to price | Note them beside the number; do not invent a figure |
 | Fixed-date items have zero CoD until the date | Schedule them backwards from the date, outside the CD3 ranking |

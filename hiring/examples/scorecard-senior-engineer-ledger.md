@@ -52,7 +52,7 @@ Fictional: the company, team and role are invented for teaching.
 | Round | Interviewer | Competencies it covers (primary, secondary) |
 |---|---|---|
 | Coding: ledger kata (75 min) | Trained coding interviewer from Ledger Core or Payouts | Coding and correctness (P); Collaboration (S) |
-| System design: idempotent payouts (60 min) | Staff engineer | System design (P); Operational ownership (S) |
+| System design: idempotent payouts (60 min) | Staff engineer | System design (P); Operational ownership (S); Coding and correctness (S) |
 | Operations deep dive (45 min) | SRE or senior on-call engineer | Operational ownership (P); System design (S) |
 | Behavioural (45 min) | Engineering manager from another team | Collaboration and influence (P); Mentoring (P) |
 | Hiring manager (30 min) | E. Castellanos | Mentoring (S); questions from the candidate |

@@ -33,7 +33,7 @@ The SDK turns `reference` into an idempotency key and stores it, so retries are 
 | 3 February | Announced; new integrations can no longer get v1 credentials |
 | 5 May | Every v1 response carries `Deprecation` and `Sunset` headers |
 | 20 May, 3 June, 17 June | Brownouts: v1 returns 503 for 15 minutes at 14:00 UTC |
-| 1 July | v1 returns 410 Gone |
+| 1 July | v1 returns 410 Gone, except for consumers with a granted extension |
 | 31 July | v1 removed |
 
 ## What you need to do
@@ -46,4 +46,4 @@ The SDK turns `reference` into an idempotency key and stores it, so retries are 
 
 ## Help
 
-Questions in the developer forum's payouts category, or through your account manager. Weekly office hours on Thursdays at 15:00 UTC from February to June, with the Payouts engineering team. If you cannot finish by 30 June, ask your account manager for an extension before 1 May: the Payouts engineering manager decides, and needs your planned date and the reason. Extensions run to 31 July at the latest.
+Questions in the developer forum's payouts category, or through your account manager. Weekly office hours on Thursdays at 15:00 UTC from February to June, with the Payouts engineering team. If you cannot finish by 30 June, ask your account manager for an extension before 1 May: the Payouts engineering manager decides, and needs your planned date and the reason. Extensions run to 17 July at the latest, two weeks before v1 is removed.

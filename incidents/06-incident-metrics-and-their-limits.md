@@ -35,7 +35,7 @@ flowchart LR
 
 ### Use medians and percentiles, not means
 
-Incident durations are heavily skewed: most incidents are short and a few are very long. With 23 SEV2s, one 9-hour incident can double the mean. Report the median and the 90th percentile, and the count, side by side.
+Incident durations are heavily skewed: most incidents are short and a few are very long. In a quarter with nine incidents that usually take an hour, one 9-hour incident nearly doubles the mean, from 60 to 113 minutes. Report the median and the 90th percentile, and the count, side by side.
 
 | Quarter | SEV1 + SEV2 count | Median TTM | p90 TTM | Mean TTM |
 |---|---|---|---|---|
@@ -48,14 +48,15 @@ Q3's mean suggests things got worse; the median says the typical incident got sh
 
 ## DORA metrics
 
-The four delivery metrics from the DevOps research programme connect incidents with how a team ships:
+The delivery metrics from the [DORA research programme](https://dora.dev/guides/dora-metrics/) (DevOps Research and Assessment) connect incidents with how a team ships. There were four for years; the current list has five. Recovery time was called "time to restore service" until 2023, when it was narrowed to failures caused by a change, and rework rate was added in 2024.
 
 | Metric | Definition used here | How to compute it |
 |---|---|---|
 | Deployment frequency | Production deploys per service per week | Count from the deploy pipeline, config deploys included |
 | Lead time for changes | Commit merged to running in production, median | Pipeline timestamps |
-| Change failure rate | Share of deploys that cause a SEV1 to SEV3 or a rollback | Incidents whose contributing factors include a change, divided by deploys |
-| Time to restore service | Impact started to mitigated, median, for change-caused incidents | Timeline timestamps |
+| Change failure rate | Share of deploys that cause a SEV1 to SEV3 or need a rollback or hotfix | Deploys named in an incident's contributing factors, rolled back or followed by a hotfix, divided by all deploys |
+| Failed deployment recovery time | Impact started to mitigated, median, for change-caused incidents | Timeline timestamps |
+| Deployment rework rate | Share of deploys that were unplanned and made because of an incident in production | Deploys tagged with an incident ID, divided by all deploys |
 
 INC-3104 shows the bookkeeping problem: the config change did not appear in the deploy pipeline, so it was invisible to both deployment frequency and change failure rate. Count every kind of change, or the metrics flatter you.
 

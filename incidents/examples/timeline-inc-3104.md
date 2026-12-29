@@ -12,7 +12,7 @@ Fictional: the company, people, systems and numbers are invented for teaching.
 | Field | Value |
 |---|---|
 | Title | Payout API returns 503 in eu-west |
-| Severity | SEV2 from 09:29; considered SEV1 at 09:58, kept at SEV2 because no money was lost |
+| Severity | SEV2 from 09:29; considered SEV1 at 09:58, kept at SEV2 because no money was lost and more than half of the calls still worked |
 | Channel | #inc-3104-payout-api-503 |
 | Bridge | Standing incident bridge, room 2 |
 
@@ -39,16 +39,16 @@ All times UTC.
 | 09:29 | **Decision**: declare SEV2; P. Nakamura is incident commander | P. Nakamura | Channel message |
 | 09:33 | Comms lead and scribe assigned | P. Nakamura | Channel message |
 | 09:41 | First status update posted | A. Brennan | Status update 1 |
+| 09:49 | Runbook dashboard link returns "not found"; responders build queries by hand | S. Ruiz | Screenshot in channel |
 | 09:51 | **Hypothesis**: database primary overloaded | F. Adeyemi | Database overview panel |
 | 09:58 | Severity reviewed; kept at SEV2 (delays, no loss) | P. Nakamura | Channel message |
 | 10:04 | Database CPU 41%, no lock waits; hypothesis ruled out | F. Adeyemi | Database overview panel |
-| 10:06 | Runbook dashboard link returns "not found" | S. Ruiz | Screenshot in channel |
 | 10:09 | Pool wait time found: 28 s; all connections held by batch workers | S. Ruiz | Pooler panel on renamed dashboard |
 | 10:11 | **Hypothesis**: batch workers starving API; config change at 09:02 found in config pipeline log | L. Haddad | Config deploy log |
 | 10:14 | **Decision**: roll back the config and pause batch workers | P. Nakamura | Channel message |
 | 10:17 | Config rollback deployed | L. Haddad | Deploy log |
 | 10:21 | Batch workers paused with the database flag | F. Adeyemi | Flag audit log |
-| 10:38 | API error rate below 0.1% for 10 minutes; mitigated | P. Nakamura | Error rate panel |
+| 10:38 | API error rate falls below 0.1%; mitigated | P. Nakamura | Error rate panel |
 | 10:40 | Batch workers resumed at concurrency 8 to drain backlog | L. Haddad | Worker logs |
 | 11:20 | Backlog drained; all scheduled payouts sent; resolved | L. Haddad | Payout queue depth panel |
 | 11:24 | Final status update posted | A. Brennan | Status update 5 |

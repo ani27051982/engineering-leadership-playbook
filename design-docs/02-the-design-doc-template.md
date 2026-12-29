@@ -42,7 +42,7 @@ Non-goals are the most underrated section. List what a reasonable reader might e
 | Make it faster | p99 below 120 ms at 4,000 requests per second, measured by the load test in the repo |
 | Support more customers | 3x today's peak with the current instance class, without manual sharding |
 | Reduce cost | Cut the model provider bill from 31,000 to under 24,000 a month by Q4 |
-| Non-goal: (none listed) | Non-goal: multi-region writes. The ledger stays single-writer; see ADR-0004 |
+| Non-goal: (none listed) | Non-goal: multi-region writes. The ledger stays single-writer in one region |
 
 ## Options considered
 
@@ -81,7 +81,7 @@ A good rollout has:
 | Cohorts | 1%, 10%, 50%, 100%, each held 48 hours |
 | A stop condition | p99 above 150 ms or any balance difference |
 | A rollback time | Flag flip, under 1 minute, no data loss because the old path is still written |
-| A clean-up date | Drop the old table two months after 100% |
+| A clean-up date | Stop dual writes two months after 100%, drop the old table a month later |
 
 The [strangler fig lesson](https://github.com/ani27051982/engineering-tutorials/tree/main/system-design/patterns/strangler-fig) shows shadow traffic, per-cohort routing and rollback on SLO burn rate as runnable code.
 

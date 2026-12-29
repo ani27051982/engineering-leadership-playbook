@@ -17,28 +17,39 @@ Blameless does not mean nobody is accountable. It means the postmortem explains 
 |---|---|
 | "The engineer deployed a bad config without checking the pool size." | "The concurrency setting and the pool size live in different files, and nothing in review connects them. Staging had enough headroom to hide the problem." |
 | "On-call took 40 minutes to find the cause." | "The deploy timeline did not show config changes, and the runbook's dashboard link was broken, so responders started with the database, the usual suspect." |
-| "Root cause: human error." | "Contributing factors: shared pool, config skips canary, retries without jitter, slow alert, stale runbook." |
+| "Root cause: human error." | "Contributing factors: shared pool, a risky change that looked routine, config skips canary, retries without jitter, slow alert and stale runbook." |
 
 If a sentence would make the person involved defensive in the review meeting, rewrite it. If the honest answer to "why did they do that?" is "they were careless", ask one more "why": why was carelessness possible here, and why was it not caught?
 
 ## Contributing factors, not a root cause
 
-Complex systems rarely fail for one reason. INC-3104 needed five conditions at once: a shared pool, a config change without a canary, synchronised retries, a slow alert and a stale runbook. Remove any one and the incident is smaller or does not happen. A single "root cause" picks one and leaves four in place.
+Complex systems rarely fail for one reason. INC-3104 needed five conditions at once: a shared pool, a risky setting that looked like routine tuning, config that skips the canary, synchronised retries, and a slow alert with a stale runbook. Remove any one and the incident is smaller or does not happen. A single "root cause" picks one and leaves four in place.
 
 For each factor, write: what it was, why it existed (often a reasonable choice at the time), and how it combined with the others.
 
 ```mermaid
 flowchart LR
     F1[Shared pool for API<br/>and batch work] --> I((INC-3104<br/>94 minutes))
-    F2[Config change<br/>skips canary] --> I
-    F3[Retries without<br/>jitter or budget] --> I
-    F4[Alert needs 15 min<br/>at 5% errors] --> I
-    F5[Runbook link<br/>broken] --> I
-    F1 -.->|AI-1, AI-2| X[Prevent]
-    F2 -.->|AI-5| X
-    F3 -.->|AI-4| X
-    F4 -.->|AI-3| Y[Detect]
+    F2[Workers above pool size<br/>looked like tuning] --> I
+    F3[Config change<br/>skips canary] --> I
+    F4[Retries without<br/>jitter or budget] --> I
+    F5[Slow alert and<br/>broken runbook link] --> I
+    F1 -.->|AI-1| W[Mitigate]
+    F2 -.->|AI-2| X[Prevent]
+    F3 -.->|AI-5| X
+    F4 -.->|AI-4| X
+    F5 -.->|AI-3| Y[Detect]
     F5 -.->|AI-6| Z[Process]
+    subgraph KEY[Color key]
+        direction TB
+        k1[Contributing factor] ~~~ k2[Incident] ~~~ k3[Type of action item]
+    end
+    classDef factor fill:#fef3c7,stroke:#b45309,color:#111827
+    classDef incident fill:#fee2e2,stroke:#b91c1c,color:#111827
+    classDef action fill:#dcfce7,stroke:#15803d,color:#111827
+    class F1,F2,F3,F4,F5,k1 factor
+    class I,k2 incident
+    class W,X,Y,Z,k3 action
 ```
 
 ## The sections that matter most
@@ -47,7 +58,7 @@ flowchart LR
 |---|---|---|
 | Impact | Vague ("some customers") | 212,000 of 558,000 calls; 41,300 payouts delayed 20 to 128 minutes; 71% of the error budget |
 | Detection | Skipped | Customer ticket before our alert; a burn-rate alert would have fired 14 minutes earlier |
-| Response | Only the fix, not the friction | Broken runbook link, invisible config change, one person knowing the pause flag |
+| Response | Only the fix, not the friction | Broken runbook link, invisible config change, only two people knowing the pause flag |
 | Where we got lucky | Missing entirely | Not month-end; the expert was online; the database limit held |
 | Action items | Many, vague, unowned | Six, each with a type, priority, owner, date and ticket |
 

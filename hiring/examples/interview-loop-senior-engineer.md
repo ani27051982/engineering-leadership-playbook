@@ -26,17 +26,17 @@ Scorecard: [Backend Engineer, Senior](scorecard-senior-engineer-ledger.md). Hiri
 
 | Competency | Coding | System design | Operations | Behavioural | Hiring manager |
 |---|---|---|---|---|---|
-| Coding and correctness | P | | | | |
+| Coding and correctness | P | S | | | |
 | System design | | P | S | | |
 | Operational ownership | | S | P | | |
 | Collaboration and influence | S | | | P | |
 | Mentoring | | | | P | S |
 
-Coding and correctness has only one primary round; the system design interviewer also notes correctness reasoning (idempotency, ordering) as supporting evidence.
+In the system design round, coding and correctness means the candidate's reasoning about idempotency and ordering, not code.
 
 ## Logistics
 
-Total candidate time: 4 hours 45 minutes over two days, never more than 3 hours on one day. Rounds 1 to 3 on day one, rounds 4 and 5 on day two. Accommodations (extra time, written questions in advance, breaks) offered in the invitation and granted without justification. Tools: in the coding round, the candidate uses their own editor and any assistant they normally use, and tells the interviewer what they are using; in other rounds no tools are needed. Feedback is due within 24 hours of each round; the debrief is held within 2 working days of the last round.
+Total candidate time: 4 hours 45 minutes, of which the recruiter screen is 30. The other 4 hours 15 are spread over two days, never more than 3 hours on one day: rounds 1 to 3 on day one, rounds 4 and 5 on day two. Accommodations (extra time, written questions in advance, breaks) offered in the invitation and granted without justification. Tools: in the coding round, the candidate uses their own editor and any assistant they normally use, and tells the interviewer what they are using; in other rounds no tools are needed. Feedback is due within 24 hours of each round; the debrief is held within 2 working days of the last round.
 
 ## Candidate experience
 

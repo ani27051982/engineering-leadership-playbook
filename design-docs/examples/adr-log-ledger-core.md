@@ -20,7 +20,7 @@ Ledger Core writes an ADR for any decision that is expensive to reverse (more th
 | ADR-0003 | Every write API takes an idempotency key | Accepted | 2021-06-22 | |
 | ADR-0004 | Read replicas serve statements, never balance checks | Accepted | 2022-01-14 | |
 | ADR-0005 | Currency conversion happens in the FX service, never in the ledger | Accepted | 2022-09-05 | |
-| ADR-0006 | Corrections are reversing entries, not updates | Accepted | 2023-04-18 | |
+| ADR-0006 | Corrections are reversing entries, not updates | Accepted | 2024-04-18 | |
 | [ADR-0007](adr-0007-journal-source-of-truth.md) | The journal is the source of truth for balances | Accepted | 2025-03-12 | |
 | ADR-0008 | Projections must be rebuildable from the journal in under 4 hours | Accepted | 2025-03-12 | |
 
